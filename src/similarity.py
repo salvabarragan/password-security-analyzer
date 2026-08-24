@@ -43,26 +43,16 @@ class WeightedLevenshtein:
                     x = 0
                 else:
                      x = 1
-                a = matrix[i][j-1] + 1 # Left
-                b = matrix[i-1][j] + 1 # Upper
-                c = matrix[i-1][j-1] + x # Diagonal
-                matrix[i][j] = min(a, b, c)
+                left = matrix[i][j-1] + 1
+                upper = matrix[i-1][j] + 1
+                diagonal = matrix[i-1][j-1] + x
+                matrix[i][j] = min(left, upper, diagonal)
         return matrix[-1][-1]
 
     def find_similar_passwords(self):
-        x = {}
+        passwords_distance = {}
 
         for common_password in self.dataset:
             distance = self.calculate_distance(common_password)
-            x[common_password] = distance
-        return x
-
-
-if __name__ == "__main__":
-    a = WeightedLevenshtein("P4sSw0Rd")
-    key_data = a.find_similar_passwords()
-
-    min_distance = min(key_data.values())
-    for password, distance in key_data.items():
-        if min_distance == distance:
-            print(password)
+            passwords_distance[common_password] = distance
+        return passwords_distance
