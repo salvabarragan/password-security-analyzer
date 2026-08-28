@@ -36,7 +36,7 @@ class PasswordVariations:
             for i in range(len(password)):
                 if change := letter_transformations.get(password[i]):
                     password[i] = change
-                    
+
             return "".join(password)
 
         variations = [
@@ -44,7 +44,7 @@ class PasswordVariations:
         ]  # It first includes the original version so the others modules do not have to include them.
 
         variations.append(password.lower())
-        variations.append(leet_speak(variations[-1]))
         variations.append(re.sub(r"\d+$", "", variations[-1]))
+        variations.append(leet_speak(variations[-1]))
 
         return variations
