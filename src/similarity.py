@@ -1,7 +1,12 @@
+import math
+
+
 class LevenshteinDistance:
-    def calculate_distance(
-        self, password, common_password
-    ):  # It uses the Levenshtein distance.
+    def __init__(self, dataset: set) -> None:
+        self.dataset = dataset
+
+    def calculate_distance(self, password, common_password):
+        # It uses the Levenshtein distance.
         password = list(password)
         matrix = [[0] * (len(common_password) + 1) for _ in range(len(password) + 1)]
 
@@ -24,10 +29,12 @@ class LevenshteinDistance:
                 matrix[i][j] = min(left, upper, diagonal)
         return matrix[-1][-1]
 
-    def find_similar_passwords(self, password, dataset):
+    def find_similar_passwords(self, password):
         passwords_distance = {}
 
-        for common_password in dataset:
+        necessary_distance = math.ceil(len(password)) * 0.25
+        for common_password in self.dataset:
             distance = self.calculate_distance(password, common_password)
-            passwords_distance[common_password] = distance
+            if distance <= necessary_distance:
+                passwords_distance[common_password] = distance
         return passwords_distance

@@ -2,7 +2,7 @@ import re
 
 
 class PasswordVariations:
-    def generate_variations(self, password):
+    def generate_variations(self, password: str):
         def leet_speak(password):
             number_transformations = {
                 "4": "a",
