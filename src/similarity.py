@@ -1,27 +1,4 @@
 class LevenshteinDistance:
-    # This dataset is used just to show how the class works.
-    dataset = {
-        "password",
-        "password123",
-        "123456",
-        "12345678",
-        "qwerty",
-        "qwerty123",
-        "abc123",
-        "admin",
-        "welcome",
-        "letmein",
-        "monkey",
-        "dragon",
-        "football",
-        "iloveyou",
-        "sunshine",
-        "master",
-        "login",
-        "hello",
-        "secret",
-    }
-
     def calculate_distance(
         self, password, common_password
     ):  # It uses the Levenshtein distance.
@@ -47,10 +24,10 @@ class LevenshteinDistance:
                 matrix[i][j] = min(left, upper, diagonal)
         return matrix[-1][-1]
 
-    def find_similar_passwords(self, password):
+    def find_similar_passwords(self, password, dataset):
         passwords_distance = {}
 
-        for common_password in self.dataset:
+        for common_password in dataset:
             distance = self.calculate_distance(password, common_password)
             passwords_distance[common_password] = distance
         return passwords_distance
